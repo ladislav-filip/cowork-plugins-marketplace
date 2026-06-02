@@ -1,0 +1,51 @@
+name: validate-and-release
+
+# CI pro interní Cowork marketplace Fullsys.
+#  - PR / push do main: validace všech pluginů + katalogu (pwsh, stejné skripty jako lokálně).
+#  - tag vX.Y.Z: navíc zabalení .plugin artefaktů (fallback kanál C — ZIP upload).
+# Primární distribuce je GitHub sync (Cowork čte marketplace.json přímo z repa) — ten nevyžaduje build.
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validace pluginů a katalogu
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test-CoworkPlugin -All
+        shell: pwsh
+        run: ./tools/Test-CoworkPlugin.ps1 -All
+
+  package:
+    name: Zabalení .plugin artefaktů
+    needs: validate
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build .plugin pro každý plugin
+        shell: pwsh
+        run: |
+          Get-ChildItem ./plugins -Directory | ForEach-Object {
+            ./tools/Build-CoworkPlugin.ps1 -Path $_.FullName -SkipValidate
+          }
+      - name: Build org-plugins payload
+        shell: pwsh
+        run: ./tools/Build-OrgPlugins.ps1
+      - name: Upload artefaktů
+        uses: actions/upload-artifact@v4
+        with:
+          name: cowork-plugins-${{ github.ref_name }}
+          path: |
+            dist/*.plugin
+            dist/org-plugins/**
+          if-no-files-found: error

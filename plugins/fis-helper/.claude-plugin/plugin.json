@@ -1,0 +1,11 @@
+{
+  "name": "fis-helper",
+  "version": "0.1.0",
+  "description": "Ukázkový plugin pro FIS (core ERP Fullsys) — workflow přípravy kontrolního hlášení DPH přes interní MCP server. Demonstruje princip 'no direct outbound calls from skills'.",
+  "author": {
+    "name": "Fullsys"
+  },
+  "homepage": "https://github.com/ladislav-filip/cowork-plugins-marketplace",
+  "license": "UNLICENSED",
+  "keywords": ["fis", "erp", "dph", "kontrolni-hlaseni", "fullsys"]
+}

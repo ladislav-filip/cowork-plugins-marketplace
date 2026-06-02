@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "fis-mcp": {
+      "type": "http",
+      "url": "${FIS_MCP_URL}",
+      "headers": {
+        "Authorization": "Bearer ${FIS_MCP_TOKEN}"
+      }
+    }
+  }
+}

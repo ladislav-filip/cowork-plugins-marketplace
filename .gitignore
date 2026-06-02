@@ -1,2 +1,14 @@
+# Build artefakty (zdroj pravdy jsou adresáře v plugins/, ne tyto výstupy)
+dist/
+*.plugin
 
+# Logy a dočasné soubory
 *.log
+*.tmp
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vs/
+.idea/
+*.user

@@ -1,0 +1,27 @@
+{
+  "name": "fullsys-cowork-marketplace",
+  "owner": {
+    "name": "Fullsys",
+    "email": "cowork-platform@fullsys.cz"
+  },
+  "description": "Interní marketplace pluginů pro Claude Cowork ve firmě Fullsys. Zdroj pravdy = tento privátní GitHub repozitář; primární distribuční kanál = GitHub sync do Cowork Private Marketplace.",
+  "metadata": {
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "cowork-plugin-creator",
+      "source": "./plugins/cowork-plugin-creator",
+      "description": "Skills a postupy pro tvorbu, validaci a zabalení pluginů pro Claude Cowork (Windows / PowerShell).",
+      "category": "developer-tools",
+      "keywords": ["cowork", "plugin", "scaffold", "tooling", "fullsys"]
+    },
+    {
+      "name": "fis-helper",
+      "source": "./plugins/fis-helper",
+      "description": "Ukázkový plugin pro FIS (core ERP Fullsys) — workflow kontrolního hlášení DPH přes interní MCP server. Demonstruje princip 'no direct outbound calls from skills'.",
+      "category": "fullsys-domain",
+      "keywords": ["fis", "erp", "dph", "kontrolni-hlaseni", "fullsys"]
+    }
+  ]
+}

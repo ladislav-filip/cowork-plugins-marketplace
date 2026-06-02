@@ -1,0 +1,12 @@
+{
+  "name": "cowork-plugin-creator",
+  "version": "0.1.0",
+  "description": "Skills a postupy pro tvorbu, validaci a zabalení pluginů pro Claude Cowork na Windows (PowerShell). Sdílené schéma s Claude Code.",
+  "author": {
+    "name": "Fullsys"
+  },
+  "homepage": "https://github.com/ladislav-filip/cowork-plugins-marketplace",
+  "repository": "https://github.com/ladislav-filip/cowork-plugins-marketplace",
+  "license": "UNLICENSED",
+  "keywords": ["cowork", "plugin", "scaffold", "tooling", "fullsys"]
+}

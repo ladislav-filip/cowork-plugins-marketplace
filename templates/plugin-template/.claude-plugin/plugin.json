@@ -1,0 +1,11 @@
+{
+  "name": "{{PLUGIN_NAME}}",
+  "version": "0.1.0",
+  "description": "{{PLUGIN_DESCRIPTION}}",
+  "author": {
+    "name": "{{PLUGIN_AUTHOR}}"
+  },
+  "homepage": "https://github.com/ladislav-filip/cowork-plugins-marketplace",
+  "license": "UNLICENSED",
+  "keywords": ["fullsys"]
+}
